@@ -1,4 +1,5 @@
 #include "AppWindow.h"
+#include "resource.h"
 #include <windowsx.h>
 #include <algorithm>
 #include <shlobj.h>
@@ -55,6 +56,10 @@ bool AppWindow::Create(HINSTANCE hInst, int nCmdShow) {
     wc.cbSize=sizeof(wc); wc.style=CS_HREDRAW|CS_VREDRAW;
     wc.lpfnWndProc=WndProc; wc.hInstance=hInst;
     wc.hCursor=LoadCursorW(nullptr,IDC_ARROW);
+    wc.hIcon=(HICON)LoadImageW(hInst,MAKEINTRESOURCEW(IDI_APP),IMAGE_ICON,
+        GetSystemMetrics(SM_CXICON),GetSystemMetrics(SM_CYICON),0);
+    wc.hIconSm=(HICON)LoadImageW(hInst,MAKEINTRESOURCEW(IDI_APP),IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON),GetSystemMetrics(SM_CYSMICON),0);
     wc.hbrBackground=(HBRUSH)GetStockObject(BLACK_BRUSH);
     wc.lpszClassName=L"RetroMoviesMain";
     RegisterClassExW(&wc);

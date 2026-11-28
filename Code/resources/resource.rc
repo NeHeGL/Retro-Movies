@@ -1,5 +1,6 @@
 #include <windows.h>
 #include "resource.h"
 
+IDI_APP            ICON   "icon.ico"
 IDR_TMDB_JSON      RCDATA "tmdb_movies.json"
 IDR_BOXOFFICE_JSON RCDATA "boxoffice.json"
