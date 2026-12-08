@@ -57,3 +57,9 @@ This repository's GitHub Actions workflow builds a Windows release artifact and 
 - Code/resources - Windows resources
 - boxoffice.json - box office revenue data
 - tmdb_movies.json - movie catalog data
+
+## Support
+
+If you find this project useful, you can support my work on [Ko-fi](https://ko-fi.com/nehegl).
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/nehegl)
