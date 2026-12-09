@@ -33,6 +33,10 @@ target_compile_definitions(RetroMovies PRIVATE
 
 if(MSVC)
     target_compile_options(RetroMovies PRIVATE /W3 /utf-8)
+
+    # Statically link the MSVC runtime so the exe needs no VC++ Redistributable.
+    set_property(TARGET RetroMovies PROPERTY
+        MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
 
 set_target_properties(RetroMovies PROPERTIES
