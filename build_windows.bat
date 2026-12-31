@@ -7,14 +7,13 @@ cd /d "%~dp0"
 set "DOTNET_CLI_TELEMETRY_OPTOUT=1"
 set "AVALONIA_TELEMETRY_OPTOUT=1"
 
-where dotnet >nul 2>&1
-if errorlevel 1 (
-    if defined CI goto :fail
-    echo The .NET SDK was not found.
-    choice /m "Install the .NET 8 SDK now with winget"
+dotnet --list-sdks 2>nul | findstr /b "10." >nul
+if errorlevel 1 if not defined CI (
+    echo The .NET 10 SDK was not found.
+    choice /m "Install the .NET 10 SDK now with winget"
     if errorlevel 2 goto :fail
-    winget install -e --id Microsoft.DotNet.SDK.8 --accept-package-agreements --accept-source-agreements
-    set "PATH=%PATH%;%ProgramFiles%\dotnet"
+    winget install -e --id Microsoft.DotNet.SDK.10 --accept-package-agreements --accept-source-agreements
+    set "PATH=%ProgramFiles%\dotnet;%PATH%"
 )
 
 echo Building RetroMovies.exe...

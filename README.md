@@ -23,11 +23,20 @@ Watched status, ratings, and comments are saved to `%APPDATA%\RetroMovies\userda
 
 **Windows** is tested most. **Linux** is tested on Ubuntu. **macOS** is untested.
 
+## What's New
+
+### v2.0.0
+
+- Rewritten, so the same program runs on Windows, Linux and macOS.
+- Reads the watched list, ratings and notes saved by version 1.
+- Follows the Windows display scaling.
+- The download is larger, because it carries .NET with it.
+
 ## Building
 
 ### Windows
 
-Run **`build_windows.bat`** from the project root. It needs the .NET SDK 8 or newer (it offers to install it) and produces `RetroMovies.exe`.
+Run **`build_windows.bat`** from the project root. It needs the .NET 10 SDK (it offers to install it) and produces `RetroMovies.exe`.
 
 ### Linux and macOS
 
