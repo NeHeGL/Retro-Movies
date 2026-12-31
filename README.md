@@ -30,9 +30,9 @@ Watched status, ratings, and comments are saved to `%APPDATA%\RetroMovies\userda
 
 ### Quick build (recommended)
 
-Run **`build.bat`** from the project root. It finds your VS/Build Tools installation automatically, configures CMake, builds a Release x64 binary, and copies `RetroMovies.exe` to the project root.
+Run **`build_windows.bat`** from the project root. It finds your VS/Build Tools installation automatically, configures CMake, builds a Release x64 binary, and copies `RetroMovies.exe` to the project root.
 
-**If you don't have an MSVC toolchain installed yet**, `build.bat` detects that and offers to install "Build Tools for Visual Studio 2022" for you via `winget` (asks for confirmation first, since it's a multi-GB download).
+**If you don't have an MSVC toolchain installed yet**, `build_windows.bat` detects that and offers to install "Build Tools for Visual Studio 2022" for you via `winget` (asks for confirmation first, since it's a multi-GB download).
 
 ### Manual build
 
