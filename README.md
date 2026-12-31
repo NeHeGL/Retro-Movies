@@ -1,5 +1,15 @@
 # Retro Movies
 
+## Easy setup (from the source code)
+
+Download the source (**Code**, then **Download ZIP**) and unzip it. Then:
+
+- **Windows:** double-click `setup.bat`.
+- **Linux and macOS:** run `sh setup.sh`.
+
+A small window offers **Start app**, **Build single program** and **Add shortcuts**. It installs what is needed, and asks before installing Python or other tools.
+The menu itself runs on Python; if you only want to build, you can run the build script directly instead.
+
 <img src="app_image.jpg" alt="Retro Movies screenshot" width="100%">
 
 Retro Movies is a desktop app for Windows, Linux and macOS, for families who love classic films and want a simple way to keep track of what they have watched, what they want to revisit, and what they want to recommend next.
