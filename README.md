@@ -2,7 +2,7 @@
 
 <img src="app_image.jpg" alt="Retro Movies screenshot" width="100%">
 
-Retro Movies is a Windows desktop app for families who love classic films and want a simple way to keep track of what they have watched, what they want to revisit, and what they want to recommend next.
+Retro Movies is a desktop app for Windows, Linux and macOS, for families who love classic films and want a simple way to keep track of what they have watched, what they want to revisit, and what they want to recommend next.
 
 The app helps you:
 - browse a curated collection of classic movies
@@ -17,35 +17,26 @@ The app helps you:
 - Track watched titles without losing your place
 - Save ratings and comments for each movie
 - Sort by genre, alphabetical order, newest/oldest year, and revenue
-- Lightweight desktop experience built with C++ and Win32
+- The same program on Windows, Linux and macOS, built with C# and [Avalonia](https://avaloniaui.net/)
 
-Watched status, ratings, and comments are saved to `%APPDATA%\RetroMovies\userdata.json` and persist across app updates.
+Watched status, ratings, and comments are saved to `%APPDATA%\RetroMovies\userdata.json` on Windows (`~/.config/RetroMovies` on Linux, `~/Library/Application Support/RetroMovies` on macOS) and persist across app updates. Version 2 reads what version 1 saved.
+
+**Windows** is tested most. **Linux** is tested on Ubuntu. **macOS** is untested.
 
 ## Building
 
-### Requirements
-- Windows
-- CMake 3.20 or newer
-- Visual Studio 2022 with C++ build tools
+### Windows
 
-### Quick build (recommended)
+Run **`build_windows.bat`** from the project root. It needs the .NET SDK 8 or newer (it offers to install it) and produces `RetroMovies.exe`.
 
-Run **`build_windows.bat`** from the project root. It finds your VS/Build Tools installation automatically, configures CMake, builds a Release x64 binary, and copies `RetroMovies.exe` to the project root.
+### Linux and macOS
 
-**If you don't have an MSVC toolchain installed yet**, `build_windows.bat` detects that and offers to install "Build Tools for Visual Studio 2022" for you via `winget` (asks for confirmation first, since it's a multi-GB download).
-
-### Manual build
-
-```powershell
-cmake -S Code -B build -A x64
-cmake --build build --config Release
+```sh
+sh build_linux.sh    # Linux; on Ubuntu and Debian it installs what is missing
+sh build_mac.sh      # macOS, untested: needs the .NET SDK
 ```
 
-The resulting executable will be written to:
-
-```text
-build/Release/RetroMovies.exe
-```
+Then run `./RetroMovies`.
 
 ## Release workflow
 
@@ -53,8 +44,8 @@ This repository's GitHub Actions workflow builds a Windows release artifact and 
 
 ## Project structure
 
-- Code/src - application source code
-- Code/resources - Windows resources
+- Code - the C# source (`RetroMovies.csproj`)
+- Code/resources - icons
 - boxoffice.json - box office revenue data
 - tmdb_movies.json - movie catalog data
 

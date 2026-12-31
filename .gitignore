@@ -1,6 +1,9 @@
-# CMake build output
+# Build output
 build/
+bin/
+obj/
 *.exe
+/RetroMovies
 
 # Visual Studio / CMake generated
 *.vcxproj

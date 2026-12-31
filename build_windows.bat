@@ -1,82 +1,33 @@
 @echo off
-:: build_windows.bat -- Build RetroMovies (Release, x64)
-:: Requires: an MSVC toolchain (Visual Studio 2022 or just the Build Tools) with the
-:: C++ workload, plus CMake 3.20+. If neither is found, this script offers to install
-:: "Build Tools for Visual Studio 2022" (CLI-only, no IDE) via winget.
-
+:: build_windows.bat -- builds RetroMovies.exe, one program that needs nothing installed to run.
+:: Requires the .NET SDK 8 or newer; offers to install it with winget when it is missing.
+:: The GitHub "Release" workflow runs this same script.
 setlocal
-
 cd /d "%~dp0"
+set "DOTNET_CLI_TELEMETRY_OPTOUT=1"
+set "AVALONIA_TELEMETRY_OPTOUT=1"
 
-:: Try to locate vswhere so we can find the VS install automatically
-set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
-if not exist "%VSWHERE%" (
-    echo No MSVC toolchain found ^(vswhere.exe missing^).
-    where winget >nul 2>&1
-    if errorlevel 1 (
-        echo ERROR: winget is not available either, so this can't be installed automatically.
-        echo Install "Build Tools for Visual Studio 2022" manually from:
-        echo   https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022
-        echo Select the "Desktop development with C++" workload, then re-run this script.
-        exit /b 1
-    )
-    echo.
-    set /p INSTALL_CONFIRM="Install 'Build Tools for Visual Studio 2022' now via winget? [~2-3GB download] (y/N): "
-    if /i not "%INSTALL_CONFIRM%"=="y" (
-        echo Aborting. Install it yourself, then re-run this script:
-        echo   winget install --id Microsoft.VisualStudio.2022.BuildTools -e --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
-        exit /b 1
-    )
-    winget install --id Microsoft.VisualStudio.2022.BuildTools -e --source winget --accept-package-agreements --accept-source-agreements --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
-    if errorlevel 1 ( echo winget install failed. & exit /b 1 )
-    if not exist "%VSWHERE%" (
-        echo ERROR: Install finished but vswhere.exe still not found. Try a new terminal window and re-run.
-        exit /b 1
-    )
-)
-
-:: Find the VS install path
-for /f "usebackq tokens=*" %%i in (
-    `"%VSWHERE%" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`
-) do set "VS_PATH=%%i"
-
-if "%VS_PATH%"=="" (
-    echo ERROR: No Visual Studio installation with C++ tools found.
-    exit /b 1
-)
-
-:: Bootstrap the VS environment (x64 native tools)
-call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
-
-:: CMake ships with the VS Build Tools/Visual Studio "C++ CMake tools" component but
-:: isn't always on PATH outside a Developer Command Prompt - fall back to the copy
-:: bundled under the VS install if the global "cmake" isn't found.
-where cmake >nul 2>&1
+where dotnet >nul 2>&1
 if errorlevel 1 (
-    set "CMAKE=%VS_PATH%\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
-) else (
-    set "CMAKE=cmake"
-)
-if not exist "%CMAKE%" if not "%CMAKE%"=="cmake" (
-    echo ERROR: CMake not found. Install "C++ CMake tools for Windows" via the Visual Studio Installer,
-    echo or install CMake separately from https://cmake.org/download/
-    exit /b 1
+    if defined CI goto :fail
+    echo The .NET SDK was not found.
+    choice /m "Install the .NET 8 SDK now with winget"
+    if errorlevel 2 goto :fail
+    winget install -e --id Microsoft.DotNet.SDK.8 --accept-package-agreements --accept-source-agreements
+    set "PATH=%PATH%;%ProgramFiles%\dotnet"
 )
 
-:: Configure (only needed first time or when CMakeLists.txt changes)
-if not exist build\CMakeCache.txt (
-    echo Configuring...
-    "%CMAKE%" -S Code -B build -A x64
-    if errorlevel 1 ( echo CMake configure failed. & exit /b 1 )
-)
+echo Building RetroMovies.exe...
+dotnet publish Code\RetroMovies.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o build\windows --nologo -v q
+if errorlevel 1 goto :fail
+copy /Y build\windows\RetroMovies.exe RetroMovies.exe >nul
+if errorlevel 1 goto :fail
 
-:: Build
-echo Building Release...
-"%CMAKE%" --build build --config Release
-if errorlevel 1 ( echo Build failed. & exit /b 1 )
-
-:: Copy to project root for convenience
-copy /Y build\Release\RetroMovies.exe RetroMovies.exe >nul
 echo.
-echo Done!  RetroMovies.exe is ready.
-endlocal
+echo Done: %cd%\RetroMovies.exe
+exit /b 0
+
+:fail
+echo.
+echo Build failed - see the messages above.
+exit /b 1

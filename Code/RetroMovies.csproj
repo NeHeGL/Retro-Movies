@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RetroMovies</AssemblyName>
+    <ApplicationIcon>resources\icon.ico</ApplicationIcon>
+    <Version>2.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the movie list and box office figures travel inside the program -->
+    <EmbeddedResource Include="..\tmdb_movies.json" LogicalName="tmdb_movies.json" />
+    <EmbeddedResource Include="..\boxoffice.json" LogicalName="boxoffice.json" />
+    <EmbeddedResource Include="resources\icon.png" LogicalName="icon.png" />
+  </ItemGroup>
+
+</Project>
